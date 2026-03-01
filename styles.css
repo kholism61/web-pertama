@@ -1,0 +1,346 @@
+* {
+  box-sizing: border-box;
+}
+
+/* BODY */
+body {
+  font-family: 'Quicksand', sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* HEADINGS */
+h2,
+h3 {
+  color: #1c377e;
+}
+
+/* FOOTER */
+footer {
+  padding: 20px;
+  color: white;
+  background-color: #004d1a;
+  text-align: center;
+  font-weight: bold;
+}
+
+/* NAVBAR */
+nav {
+  background-color: #165e36;
+  padding: 5px;
+  position: sticky;
+  top: 0;
+  width: 100%; /* diperbaiki: pastikan full lebar */
+  z-index: 999;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  padding-inline: 4rem;
+  gap: 2rem;
+}
+
+nav li {
+  list-style-type: none;
+}
+
+nav a {
+  font-size: 15px;
+  font-weight: 400;
+  text-decoration: none;
+  color: white;
+}
+
+nav a:hover {
+  font-weight: bold;
+}
+
+/* HEADER */
+header {
+  display: inline;
+}
+
+.profile header {
+  text-align: center;
+}
+
+/* JUMBOTRON */
+.jumbotron {
+  font-size: 20px;
+  padding: 60px;
+  background-color: #004d1a;
+  text-align: center;
+  color: white;
+}
+
+/* MAIN LAYOUT */
+main {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  padding: 20px;
+  overflow: auto;
+}
+
+/* CONTENT */
+#content {
+  flex: 5;
+  display: flex;
+  flex-flow: column nowrap;
+  gap: 1rem 2rem;
+}
+
+
+.card {
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
+  border-radius: 5px;
+  padding: 20px;
+}
+
+/* IMAGES */
+.featured-image {
+  width: 100%;
+  max-height: 300px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.profile img {
+  max-width: 150px;
+}
+
+article {
+  flex: 5;
+  background: #fff;
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  text-align: justify; /* ini bikin rata kiri-kanan */
+  text-justify: inter-word; /* bikin jarak antar kata lebih rapi */
+}
+
+aside {
+  flex: 1;
+
+}
+
+aside.profile {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start; /* teks mulai dari atas */
+}
+
+aside.profile img {
+  align-self: center; /* foto tetap di tengah horizontal */
+  margin-bottom: 1rem; /* beri jarak bawah antara foto dan teks */
+}
+
+aside.profile h3,
+aside.profile p {
+  text-align: center; /* teks rata kiri */
+  margin: 0.3rem 0; /* jarak antar teks */
+}
+
+
+/* Perangkat dengan lebar layar 1200px dan di bawahnya */
+@media screen and (max-width: 1200px) {
+  main {
+    flex-flow: column nowrap;
+  }
+
+  main aside {
+    align-self: center; /* aside di tengah */
+  }
+
+  nav {
+    width: 100vw;          /* full layar */
+    overflow-x: auto;       /* scroll horizontal */
+    -webkit-overflow-scrolling: touch; /* smooth di mobile */
+  }
+
+  nav ul {
+    display: flex;
+    flex-wrap: nowrap;      
+    gap: 2rem;
+    padding: 0;            
+    margin: 0;             
+    overflow-x: auto;      
+    white-space: nowrap;
+    scrollbar-width: thin;
+  }
+
+  nav li {
+    flex: 0 0 auto;         
+  }
+
+  nav a {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+  }
+}
+
+/* Perangkat dengan lebar layar 768px dan di bawahnya */
+@media screen and (max-width: 768px) {
+  main aside {
+    align-self: stretch; /* aside full-width di hp */
+  }
+}
+
+/* SECTION SOSIAL MEDIA */
+.connect-section {
+  background: linear-gradient(135deg, #f4f9f6, #ffffff);
+  padding: 4rem 1.5rem;
+}
+
+.connect-wrapper {
+  max-width: 900px;
+  margin: auto;
+  text-align: center;
+}
+
+.connect-wrapper h2 {
+  font-size: 2rem;
+  color: #e3661d;
+  margin-bottom: 0.5rem;
+}
+
+.connect-desc {
+  font-size: 1rem;
+  color: #555;
+  margin-bottom: 2rem;
+  line-height: 1.7;
+}
+
+/* ICON CONTAINER */
+.connect-icons {
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  flex-wrap: wrap; /* responsive agar turun baris di mobile */
+  padding: 20px 0;
+}
+
+/* ICON BASE */
+.connect-icons .icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  color: #fff;
+  text-decoration: none;
+
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+}
+
+/* HOVER EFFECT */
+.connect-icons .icon:hover {
+  transform: scale(1.2);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* WARNA ICON ASLI */
+.connect-icons .gmail { background-color: #EA4335; }       /* Gmail merah */
+.connect-icons .facebook { background-color: #1877F2; }   /* Facebook biru */
+.connect-icons .instagram { 
+  background: radial-gradient(circle at 30% 107%, 
+    #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); 
+} /* Instagram gradasi */
+
+/* RESPONSIVE */
+@media screen and (max-width: 500px) {
+  .connect-icons {
+    gap: 15px;
+  }
+
+  .connect-icons .icon {
+    width: 50px;
+    height: 50px;
+    font-size: 24px;
+  }
+}
+
+.history-section {
+  position: relative;
+  padding: 80px 20px;
+  background-image: url("https://www.cahayaislam.id/wp-content/uploads/pentingnya-mengajarkan-sejarah-islam-pada-anak-anak.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: white;
+}
+
+/* overlay transparan */
+.history-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.55);
+}
+
+/* isi artikel */
+.history-content {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+  margin: auto;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 40px;
+  border-radius: 12px;
+  backdrop-filter: blur(4px);
+}
+
+/* judul */
+.history-content h3 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  color: #e8ffe8;
+}
+
+/* paragraf */
+.history-content p {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  margin-bottom: 16px;
+  color: #f1f1f1;
+}
+
+.jumbotron {
+  font-size: 20px;
+  padding: 60px;
+  text-align: center;
+  color: white;
+
+  background-image: url("https://imageio.forbes.com/specials-images/imageserve/62e0ca49ecb615d4f8133858/0x0.jpg?format=jpg&width=1200");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  position: relative;
+}
+
+.jumbotron::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    rgba(0, 77, 26, 0.6),
+    rgba(0, 0, 0, 0.5)
+  );
+}
+
+
+/* supaya teks di atas overlay */
+.jumbotron * {
+  position: relative;
+  z-index: 1;
+}
+
+
